@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>T4 Log Converter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>T4 Log Converter</h1>
+    <p class="sub">T4ログを座学用のMarkdown形式に変換します。</p>
+
+    <section class="panel">
+      <label for="inputText">入力（T4ログ）</label>
+      <textarea id="inputText" placeholder="ここにT4ログを貼り付け"></textarea>
+      <label for="statsText">入力（T4スタッツ）</label>
+      <textarea id="statsText" placeholder="ここにT4スタッツを貼り付け"></textarea>
+    </section>
+
+    <section class="panel">
+      <label for="heroSelect">Heroを選択</label>
+      <select id="heroSelect"></select>
+      <p class="hint">前回選択は保存されます。対象ハンドに不在なら(Hero)は出力しません。</p>
+      <div class="row">
+        <button id="convertBtn" type="button">変換</button>
+      </div>
+    </section>
+
+    <section class="panel error" id="errorPanel" hidden>
+      <h2>エラー</h2>
+      <pre id="errorText"></pre>
+    </section>
+
+    <section class="panel">
+      <label for="outputText">出力(Markdown)</label>
+      <textarea id="outputText" readonly></textarea>
+      <div class="row">
+        <button id="copyBtn" type="button">Copy</button>
+        <button id="downloadBtn" type="button">Download</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
